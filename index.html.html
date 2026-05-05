@@ -1,0 +1,560 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Merriweather:wght@400;700&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Nunito',sans-serif}
+  .ws{max-width:860px;margin:0 auto;padding:12px}
+  .header{background:linear-gradient(135deg,#1a6b3a 0%,#1a6b3a 60%,#c8102e 100%);border-radius:12px;padding:16px 20px;text-align:center;margin-bottom:14px;position:relative;overflow:hidden}
+  .header::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:repeating-linear-gradient(45deg,transparent,transparent 20px,rgba(255,255,255,0.03) 20px,rgba(255,255,255,0.03) 40px)}
+  .header h1{color:#fff;font-size:20px;font-weight:800;letter-spacing:0.5px;text-shadow:0 1px 3px rgba(0,0,0,0.3)}
+  .header h2{color:#ffd700;font-size:13px;font-weight:600;margin-top:4px}
+  .uae-flag{display:inline-flex;gap:4px;align-items:center;margin-bottom:6px}
+  .flag-strip{height:14px;width:34px;border-radius:2px}
+  .meta-bar{display:flex;gap:12px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:13px}
+  .meta-bar label{font-weight:600;color:var(--color-text-secondary);margin-right:4px}
+  .meta-bar input{border:none;border-bottom:1.5px solid var(--color-border-primary);background:transparent;font-family:'Nunito',sans-serif;font-size:13px;outline:none;width:120px;color:var(--color-text-primary)}
+  .keywords{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:13px}
+  .keywords strong{color:#1a6b3a;font-weight:700}
+  .keywords span{color:var(--color-text-secondary)}
+  .def-box{background:var(--color-background-secondary);border-left:4px solid #c8102e;border-radius:0 8px 8px 0;padding:12px 14px;margin-bottom:14px;font-size:13px;color:var(--color-text-primary)}
+  .def-box .arabic{color:var(--color-text-secondary);font-size:12px;margin-top:4px;direction:rtl;text-align:right}
+  .org-chart{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:12px;margin-bottom:14px;overflow-x:auto}
+  .chart-node{background:#1a6b3a;color:#fff;border-radius:6px;padding:4px 8px;font-size:11px;font-weight:700;text-align:center;display:inline-block;min-width:80px}
+  .chart-node.mid{background:#2a8a50;font-weight:600;font-size:10px}
+  .chart-node.low{background:#3a9a60;font-size:10px;min-width:70px}
+  .chart-node.red{background:#c8102e;color:#fff;font-size:11px;min-width:90px}
+  .chart-row{display:flex;justify-content:center;gap:8px;margin:6px 0;flex-wrap:wrap}
+  .chart-line{width:1px;height:10px;background:var(--color-border-primary);margin:0 auto}
+  .chart-lines{display:flex;justify-content:center;gap:8px}
+  .section{margin-bottom:16px;border:0.5px solid var(--color-border-tertiary);border-radius:10px;overflow:hidden}
+  .section-header{padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+  .section-header h3{font-size:14px;font-weight:700;color:#fff}
+  .section-header .badge{font-size:11px;background:rgba(255,255,255,0.25);color:#fff;padding:2px 10px;border-radius:20px;font-weight:600}
+  .sh-basic{background:#1a6b3a}
+  .sh-average{background:#c8102e}
+  .sh-higher{background:#b8860b}
+  .sh-match{background:#1a6b3a}
+  .sh-short{background:#c8102e}
+  .section-body{padding:14px;background:var(--color-background-primary)}
+  .q{margin-bottom:12px}
+  .q-text{font-size:13px;font-weight:600;color:var(--color-text-primary);margin-bottom:6px}
+  .options{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+  .option{display:flex;align-items:center;gap:8px;padding:6px 10px;border:0.5px solid var(--color-border-tertiary);border-radius:6px;cursor:pointer;transition:all 0.15s;font-size:13px;background:var(--color-background-secondary)}
+  .option:hover{background:var(--color-background-secondary);border-color:var(--color-border-secondary)}
+  .option.selected-correct{background:#eaf3de;border-color:#3a9a60;color:#1a6b3a}
+  .option.selected-wrong{background:#fcebeb;border-color:#e24b4a;color:#a32d2d}
+  .option input[type=radio]{accent-color:#1a6b3a;width:14px;height:14px}
+  .fill-blank{display:inline-flex;flex-direction:column;gap:2px;margin:0 4px;vertical-align:bottom}
+  .fill-blank input{border:none;border-bottom:2px solid var(--color-border-primary);background:transparent;font-family:'Nunito',sans-serif;font-size:13px;outline:none;width:100px;text-align:center;padding:2px 4px;color:var(--color-text-primary);transition:border-color 0.15s}
+  .fill-blank input:focus{border-color:#1a6b3a}
+  .fill-blank input.correct{border-color:#3a9a60;background:#eaf3de;color:#1a6b3a;border-radius:4px 4px 0 0}
+  .fill-blank input.wrong{border-color:#e24b4a;background:#fcebeb;color:#a32d2d;border-radius:4px 4px 0 0}
+  .blank-feedback{font-size:10px;min-height:12px;color:#3a9a60}
+  .blank-feedback.wrong{color:#e24b4a}
+  .fill-row{font-size:13px;line-height:2.2;margin-bottom:8px}
+  .match-container{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  .match-left{display:flex;flex-direction:column;gap:6px}
+  .match-right{display:flex;flex-direction:column;gap:6px}
+  .match-item{padding:8px 12px;border:0.5px solid var(--color-border-tertiary);border-radius:6px;font-size:12px;background:var(--color-background-secondary);cursor:pointer;transition:all 0.15s;position:relative}
+  .match-item.term{font-weight:700;color:#1a6b3a;border-color:#3a9a60}
+  .match-item.def{color:var(--color-text-secondary)}
+  .match-item.selected{border-color:#c8102e;background:#faeeda}
+  .match-item.matched-correct{background:#eaf3de;border-color:#3a9a60}
+  .match-item.matched-wrong{background:#fcebeb;border-color:#e24b4a}
+  .match-item .num{font-size:11px;font-weight:800;margin-right:6px}
+  .match-item .letter{font-size:11px;font-weight:800;background:#1a6b3a;color:#fff;border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;margin-right:6px}
+  .short-answer textarea{width:100%;border:0.5px solid var(--color-border-tertiary);border-radius:6px;padding:8px;font-family:'Nunito',sans-serif;font-size:13px;resize:vertical;min-height:50px;background:var(--color-background-secondary);color:var(--color-text-primary);outline:none;transition:border-color 0.15s}
+  .short-answer textarea:focus{border-color:#1a6b3a}
+  .chart-draw{width:100%;min-height:160px;border:1.5px dashed var(--color-border-secondary);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--color-text-tertiary);font-size:12px;cursor:pointer;gap:6px;padding:10px}
+  .chart-draw-area{width:100%;min-height:160px;border:0.5px solid var(--color-border-tertiary);border-radius:8px;position:relative;overflow:hidden}
+  canvas{display:block}
+  .draw-toolbar{display:flex;gap:6px;margin-bottom:6px;align-items:center}
+  .draw-btn{border:0.5px solid var(--color-border-tertiary);border-radius:4px;padding:4px 10px;font-size:11px;cursor:pointer;background:var(--color-background-secondary);color:var(--color-text-primary);font-family:'Nunito',sans-serif}
+  .draw-btn:hover{background:var(--color-background-secondary);border-color:var(--color-border-secondary)}
+  .draw-btn.active{background:#1a6b3a;color:#fff;border-color:#1a6b3a}
+  .progress-bar{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:12px 14px;margin-bottom:14px}
+  .progress-label{font-size:12px;color:var(--color-text-secondary);margin-bottom:6px;font-weight:600}
+  .progress-track{height:10px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:10px;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(90deg,#1a6b3a,#2a8a50);border-radius:10px;transition:width 0.4s ease;width:0%}
+  .progress-stats{display:flex;gap:14px;margin-top:8px}
+  .stat{font-size:12px;color:var(--color-text-secondary)}
+  .stat span{font-weight:700;color:var(--color-text-primary)}
+  .check-btn{background:#1a6b3a;color:#fff;border:none;border-radius:6px;padding:7px 16px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;margin-top:10px;transition:opacity 0.15s}
+  .check-btn:hover{opacity:0.85}
+  .check-btn.red{background:#c8102e}
+  .feedback-msg{font-size:12px;margin-top:6px;padding:6px 10px;border-radius:6px}
+  .feedback-msg.correct{background:#eaf3de;color:#1a6b3a}
+  .feedback-msg.wrong{background:#fcebeb;color:#a32d2d}
+  .stars-row{display:flex;gap:6px;margin-top:10px}
+  .star-btn{font-size:22px;cursor:pointer;opacity:0.4;transition:opacity 0.15s,transform 0.1s;background:none;border:none;line-height:1}
+  .star-btn.lit{opacity:1}
+  .star-btn:hover{transform:scale(1.2)}
+  .learning-box{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:10px;padding:12px 14px;margin-top:14px}
+  .learning-box h4{font-size:13px;font-weight:700;margin-bottom:8px;color:var(--color-text-primary)}
+  .checklist{display:flex;flex-wrap:wrap;gap:8px}
+  .check-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--color-text-secondary)}
+  .check-item input{accent-color:#1a6b3a;width:14px;height:14px}
+</style>
+
+<div class="ws">
+  <div class="header">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-size:22px">🇦🇪</div>
+      <div>
+        <div class="uae-flag"></div>
+        <h1>WE ARE PROUD OF THE UAE</h1>
+        <h2>نحن فخورون بالإمارات</h2>
+      </div>
+      <div style="font-size:22px">🇦🇪</div>
+    </div>
+  </div>
+
+  <div style="background:#1a6b3a;border-radius:8px;padding:10px 14px;margin-bottom:14px;text-align:center">
+    <div style="color:#ffd700;font-size:15px;font-weight:800;letter-spacing:0.5px">BUSINESS STUDIES — ORGANISATIONAL STRUCTURES</div>
+  </div>
+
+  <div class="meta-bar">
+    <div><label>Name:</label><input type="text" placeholder="Your name"/></div>
+    <div><label>Class:</label><input type="text" value="10" style="width:50px"/></div>
+    <div><label>Date:</label><input type="date"/></div>
+  </div>
+
+  <div class="keywords">
+    <strong>Key words: </strong>
+    <span>Organisational Structure &nbsp;–&nbsp; Organisational Chart &nbsp;–&nbsp; Hierarchy &nbsp;–&nbsp; Chain of Command</span>
+  </div>
+
+  <div class="def-box">
+    <div>A <strong style="color:#c8102e">chain of command</strong> is the line along which instructions and communication flow in a business.</div>
+    <div class="arabic">سلسلة القيادة هي الخط الذي تتدفق فيه التعليمات والاتصالات.</div>
+  </div>
+
+  <div class="org-chart">
+    <div style="font-size:11px;font-weight:700;color:var(--color-text-secondary);margin-bottom:8px">Organisational Chart — Reference Diagram</div>
+    <div class="chart-row"><div class="chart-node red">CEO</div></div>
+    <div style="display:flex;justify-content:center"><div class="chart-line"></div></div>
+    <div class="chart-row">
+      <div class="chart-node mid">Marketing Director</div>
+      <div class="chart-node mid">Financial Director</div>
+      <div class="chart-node mid">HR Director</div>
+      <div class="chart-node mid">Operations Director</div>
+    </div>
+    <div class="chart-row">
+      <div class="chart-node low">R&D Manager</div>
+      <div class="chart-node low">Sales & Adv. Manager</div>
+      <div class="chart-node low">Accountant</div>
+      <div class="chart-node low">Training Manager</div>
+      <div class="chart-node low">Recruitment Manager</div>
+      <div class="chart-node low">Purchasing Manager</div>
+      <div class="chart-node low">Production Manager</div>
+    </div>
+    <div class="chart-row">
+      <div class="chart-node low" style="background:#4aaa70">Accounts Officer</div>
+      <div class="chart-node low" style="background:#4aaa70">Copywriter</div>
+    </div>
+  </div>
+
+  <div class="progress-bar">
+    <div class="progress-label">Your progress</div>
+    <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+    <div class="progress-stats">
+      <div class="stat">Answered: <span id="stat-answered">0</span></div>
+      <div class="stat">Correct: <span id="stat-correct">0</span></div>
+      <div class="stat">Score: <span id="stat-score">0%</span></div>
+    </div>
+  </div>
+
+  <!-- SECTION A -->
+  <div class="section">
+    <div class="section-header sh-basic">
+      <h3>A. Choose the correct answer</h3>
+      <span class="badge">Basic</span>
+    </div>
+    <div class="section-body">
+      <div class="q" id="q1">
+        <div class="q-text">1. An organisational structure is ___________</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q1" value="a"> a) the name of the company</label>
+          <label class="option"><input type="radio" name="q1" value="b"> b) a way to arrange people and work in a business</label>
+          <label class="option"><input type="radio" name="q1" value="c"> c) the money a business makes</label>
+          <label class="option"><input type="radio" name="q1" value="d"> d) the products a business sells</label>
+        </div>
+      </div>
+      <div class="q" id="q2">
+        <div class="q-text">2. A chain of command shows ___________</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q2" value="a"> a) how products are made</label>
+          <label class="option"><input type="radio" name="q2" value="b"> b) how instructions and communication flow</label>
+          <label class="option"><input type="radio" name="q2" value="c"> c) how much profit is made</label>
+          <label class="option"><input type="radio" name="q2" value="d"> d) how customers pay</label>
+        </div>
+      </div>
+      <div class="q" id="q3">
+        <div class="q-text">3. In a tall structure, a business has ___________</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q3" value="a"> a) many levels of management</label>
+          <label class="option"><input type="radio" name="q3" value="b"> b) few levels of management</label>
+          <label class="option"><input type="radio" name="q3" value="c"> c) no managers</label>
+          <label class="option"><input type="radio" name="q3" value="d"> d) no employees</label>
+        </div>
+      </div>
+      <div class="q" id="q4">
+        <div class="q-text">4. An organisational chart is ___________</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q4" value="a"> a) a list of rules</label>
+          <label class="option"><input type="radio" name="q4" value="b"> b) a visual display of how people and work are grouped</label>
+          <label class="option"><input type="radio" name="q4" value="c"> c) a sales report</label>
+          <label class="option"><input type="radio" name="q4" value="d"> d) an email</label>
+        </div>
+      </div>
+      <div class="q" id="q5">
+        <div class="q-text">5. The top of an organisational chart is usually the ___________</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q5" value="a"> a) manager</label>
+          <label class="option"><input type="radio" name="q5" value="b"> b) supervisor</label>
+          <label class="option"><input type="radio" name="q5" value="c"> c) CEO</label>
+          <label class="option"><input type="radio" name="q5" value="d"> d) cashier</label>
+        </div>
+      </div>
+      <button class="check-btn" onclick="checkSection('A')">Check answers ✓</button>
+      <div id="feedback-A" class="feedback-msg" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- SECTION B -->
+  <div class="section">
+    <div class="section-header sh-average">
+      <h3>B. Fill in the blanks</h3>
+      <span class="badge">Average</span>
+    </div>
+    <div class="section-body">
+      <div class="fill-row">1. An organisational structure is a way to
+        <span class="fill-blank"><input type="text" id="b1a" placeholder="___" oninput="trackProgress()"><div class="blank-feedback" id="b1a-fb"></div></span>
+        people and
+        <span class="fill-blank"><input type="text" id="b1b" placeholder="___" oninput="trackProgress()"><div class="blank-feedback" id="b1b-fb"></div></span>
+        in a business.
+      </div>
+      <div class="fill-row">2. The chain of command is the line along which
+        <span class="fill-blank"><input type="text" id="b2a" placeholder="___" oninput="trackProgress()"><div class="blank-feedback" id="b2a-fb"></div></span>
+        and
+        <span class="fill-blank"><input type="text" id="b2b" placeholder="___" oninput="trackProgress()"><div class="blank-feedback" id="b2b-fb"></div></span>
+        flow.
+      </div>
+      <div class="fill-row">3. A business with a tall structure has
+        <span class="fill-blank"><input type="text" id="b3" placeholder="___" oninput="trackProgress()"><div class="blank-feedback" id="b3-fb"></div></span>
+        levels of management.
+      </div>
+      <div class="fill-row">4. A business with a flat structure has
+        <span class="fill-blank"><input type="text" id="b4" placeholder="___" oninput="trackProgress()"><div class="blank-feedback" id="b4-fb"></div></span>
+        levels of management.
+      </div>
+      <div class="fill-row">5. An organisational chart is a
+        <span class="fill-blank"><input type="text" id="b5a" placeholder="___" oninput="trackProgress()"><div class="blank-feedback" id="b5a-fb"></div></span>
+        display of how people and work
+        <span class="fill-blank"><input type="text" id="b5b" placeholder="___" oninput="trackProgress()"><div class="blank-feedback" id="b5b-fb"></div></span>
+        together.
+      </div>
+      <button class="check-btn check-btn-red" onclick="checkSection('B')" style="background:#c8102e">Check answers ✓</button>
+      <div id="feedback-B" class="feedback-msg" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- SECTION C -->
+  <div class="section">
+    <div class="section-header sh-match">
+      <h3>C. Match the following</h3>
+      <span class="badge">Basic</span>
+    </div>
+    <div class="section-body">
+      <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:10px">Click a term, then click its matching definition.</div>
+      <div class="match-container">
+        <div class="match-left">
+          <div class="match-item term" data-term="1" onclick="selectTerm(this)"><span class="num">1</span> Organisational Structure</div>
+          <div class="match-item term" data-term="2" onclick="selectTerm(this)"><span class="num">2</span> Organisational Chart</div>
+          <div class="match-item term" data-term="3" onclick="selectTerm(this)"><span class="num">3</span> Hierarchy</div>
+          <div class="match-item term" data-term="4" onclick="selectTerm(this)"><span class="num">4</span> Chain of Command</div>
+        </div>
+        <div class="match-right">
+          <div class="match-item def" data-def="A" onclick="selectDef(this)"><span class="letter">A</span>The line along which instructions and communication flow.</div>
+          <div class="match-item def" data-def="B" onclick="selectDef(this)"><span class="letter">B</span>A way to arrange people and work in a business.</div>
+          <div class="match-item def" data-def="C" onclick="selectDef(this)"><span class="letter">C</span>A system of ranking people from highest to lowest.</div>
+          <div class="match-item def" data-def="D" onclick="selectDef(this)"><span class="letter">D</span>A visual display showing how people and work are grouped.</div>
+        </div>
+      </div>
+      <button class="check-btn" onclick="checkSection('C')" style="margin-top:12px">Check matches ✓</button>
+      <div id="feedback-C" class="feedback-msg" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- SECTION D -->
+  <div class="section">
+    <div class="section-header sh-short">
+      <h3>D. Short answers</h3>
+      <span class="badge">Average</span>
+    </div>
+    <div class="section-body">
+      <div class="q short-answer">
+        <div class="q-text">1. What is an organisational structure?</div>
+        <textarea id="d1" placeholder="Type your answer here..." oninput="trackProgress()"></textarea>
+      </div>
+      <div class="q short-answer">
+        <div class="q-text">2. What is the difference between a tall structure and a flat structure?</div>
+        <textarea id="d2" placeholder="Type your answer here..." oninput="trackProgress()"></textarea>
+      </div>
+      <div class="q short-answer">
+        <div class="q-text">3. Why is a chain of command important in a business?</div>
+        <textarea id="d3" placeholder="Type your answer here..." oninput="trackProgress()"></textarea>
+      </div>
+      <div class="q">
+        <div class="q-text">4. Draw a simple organisational chart for a small café (include: Owner, Manager, Chef, Waiter, Cashier)</div>
+        <div class="draw-toolbar">
+          <button class="draw-btn active" id="btn-draw" onclick="setTool('draw')">✏ Draw</button>
+          <button class="draw-btn" id="btn-erase" onclick="setTool('erase')">⌫ Erase</button>
+          <button class="draw-btn" onclick="clearCanvas()">✕ Clear</button>
+          <span style="font-size:11px;color:var(--color-text-tertiary);margin-left:4px">Use your mouse or finger to draw</span>
+        </div>
+        <div class="chart-draw-area">
+          <canvas id="drawCanvas" width="820" height="180"></canvas>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">
+          <div style="font-size:11px;color:var(--color-text-secondary);margin-right:4px;align-self:center">Hint — nodes to place:</div>
+          <span style="font-size:11px;background:#1a6b3a;color:#fff;padding:3px 8px;border-radius:4px">Owner</span>
+          <span style="font-size:11px;background:#2a8a50;color:#fff;padding:3px 8px;border-radius:4px">Manager</span>
+          <span style="font-size:11px;background:#3a9a60;color:#fff;padding:3px 8px;border-radius:4px">Chef</span>
+          <span style="font-size:11px;background:#4aaa70;color:#fff;padding:3px 8px;border-radius:4px">Waiter</span>
+          <span style="font-size:11px;background:#5aba80;color:#fff;padding:3px 8px;border-radius:4px">Cashier</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION E -->
+  <div class="section">
+    <div class="section-header" style="background:#b8860b">
+      <h3>E. Think and answer</h3>
+      <span class="badge">Higher ability</span>
+    </div>
+    <div class="section-body">
+      <div class="q short-answer">
+        <div class="q-text">1. A new UAE company wants to grow quickly and needs clear communication. What type of organisational structure would you recommend and why?</div>
+        <textarea id="e1" placeholder="Type your answer here..." rows="3" oninput="trackProgress()"></textarea>
+      </div>
+      <div class="q short-answer">
+        <div class="q-text">2. Give one advantage and one disadvantage of a tall structure.</div>
+        <div style="display:flex;gap:10px;margin-top:6px">
+          <div style="flex:1"><div style="font-size:12px;color:#3a9a60;font-weight:700;margin-bottom:4px">Advantage:</div><textarea id="e2a" placeholder="..." rows="2" oninput="trackProgress()"></textarea></div>
+          <div style="flex:1"><div style="font-size:12px;color:#c8102e;font-weight:700;margin-bottom:4px">Disadvantage:</div><textarea id="e2b" placeholder="..." rows="2" oninput="trackProgress()"></textarea></div>
+        </div>
+      </div>
+      <div class="q short-answer">
+        <div class="q-text">3. Choose any UAE organisation (e.g., Emirates, Etihad, ADNOC). How does their organisational structure help them achieve their goals?</div>
+        <textarea id="e3" placeholder="Type your answer here..." rows="3" oninput="trackProgress()"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEARNING SECTION -->
+  <div class="learning-box">
+    <h4>My learning today — I can explain organisational structure and the chain of command.</h4>
+    <div class="stars-row" id="stars-row">
+      <button class="star-btn" onclick="setStar(1)">⭐</button>
+      <button class="star-btn" onclick="setStar(2)">⭐</button>
+      <button class="star-btn" onclick="setStar(3)">⭐</button>
+      <button class="star-btn" onclick="setStar(4)">⭐</button>
+      <button class="star-btn" onclick="setStar(5)">⭐</button>
+    </div>
+    <div style="margin-top:12px">
+      <div style="font-size:12px;font-weight:700;color:var(--color-text-primary);margin-bottom:8px">Key terms checklist:</div>
+      <div class="checklist">
+        <label class="check-item"><input type="checkbox"> Organisational Structure</label>
+        <label class="check-item"><input type="checkbox"> Hierarchy</label>
+        <label class="check-item"><input type="checkbox"> Organisational Chart</label>
+        <label class="check-item"><input type="checkbox"> Chain of Command</label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const correctAnswers = {
+  q1:'b', q2:'b', q3:'a', q4:'b', q5:'c'
+};
+const fillAnswers = {
+  b1a:['arrange','organize','organise'],
+  b1b:['work'],
+  b2a:['instructions'],
+  b2b:['communication'],
+  b3:['many','multiple','lots'],
+  b4:['few','fewer','less','fewer'],
+  b5a:['visual'],
+  b5b:['grouped','group','are grouped']
+};
+const matchAnswers = {'1':'B','2':'D','3':'C','4':'A'};
+
+let selectedTerm = null;
+let matchState = {};
+let starRating = 0;
+let drawTool = 'draw';
+let isDrawing = false;
+let lastX = 0, lastY = 0;
+
+function checkSection(s){
+  if(s==='A'){
+    let c=0,t=0;
+    document.querySelectorAll('[id^="q"]').forEach(q=>{
+      const name = q.id;
+      const checked = document.querySelector('input[name="'+name+'"]:checked');
+      if(!checked) return;
+      t++;
+      const opts = q.querySelectorAll('.option');
+      opts.forEach(o=>{
+        o.classList.remove('selected-correct','selected-wrong');
+        const inp = o.querySelector('input');
+        if(inp && inp.checked){
+          if(inp.value === correctAnswers[name]){o.classList.add('selected-correct');c++;}
+          else o.classList.add('selected-wrong');
+        }
+        if(inp && inp.value === correctAnswers[name]) o.classList.add('selected-correct');
+      });
+    });
+    const fb = document.getElementById('feedback-A');
+    fb.style.display='block';
+    if(c===5){fb.className='feedback-msg correct';fb.textContent='Excellent! All 5 correct!';}
+    else{fb.className='feedback-msg wrong';fb.textContent=c+'/5 correct. Review the highlighted answers.';}
+    updateStats(c,5);
+  }
+  if(s==='B'){
+    let c=0;
+    Object.keys(fillAnswers).forEach(id=>{
+      const el = document.getElementById(id);
+      if(!el) return;
+      const fb = document.getElementById(id+'-fb');
+      const val = el.value.trim().toLowerCase();
+      const ok = fillAnswers[id].some(a=>val===a||val.includes(a));
+      el.className = ok?'correct':'wrong';
+      if(fb){fb.textContent=ok?'✓ Correct':'✗ Check answer';fb.className='blank-feedback'+(ok?'':' wrong');}
+      if(ok) c++;
+    });
+    const fb = document.getElementById('feedback-B');
+    fb.style.display='block';
+    if(c===7){fb.className='feedback-msg correct';fb.textContent='All blanks correct!';}
+    else{fb.className='feedback-msg wrong';fb.textContent=c+'/7 correct.';}
+    updateStats(c,7);
+  }
+  if(s==='C'){
+    let c=0;
+    document.querySelectorAll('.match-item.term').forEach(t=>{
+      const num=t.dataset.term;
+      const matched=matchState[num];
+      t.classList.remove('matched-correct','matched-wrong');
+      if(!matched) return;
+      if(matched===matchAnswers[num]){t.classList.add('matched-correct');c++;}
+      else t.classList.add('matched-wrong');
+    });
+    document.querySelectorAll('.match-item.def').forEach(d=>{
+      d.classList.remove('matched-correct','matched-wrong');
+      const l=d.dataset.def;
+      const termNum=Object.keys(matchState).find(k=>matchState[k]===l);
+      if(!termNum) return;
+      if(matchAnswers[termNum]===l) d.classList.add('matched-correct');
+      else d.classList.add('matched-wrong');
+    });
+    const fb=document.getElementById('feedback-C');
+    fb.style.display='block';
+    if(c===4){fb.className='feedback-msg correct';fb.textContent='All 4 matches correct!';}
+    else{fb.className='feedback-msg wrong';fb.textContent=c+'/4 matched correctly.';}
+    updateStats(c,4);
+  }
+}
+
+function selectTerm(el){
+  document.querySelectorAll('.match-item.term').forEach(t=>t.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedTerm=el.dataset.term;
+}
+function selectDef(el){
+  if(!selectedTerm) return;
+  document.querySelectorAll('.match-item.def').forEach(d=>d.classList.remove('selected'));
+  el.classList.add('selected');
+  matchState[selectedTerm]=el.dataset.def;
+  document.querySelectorAll('.match-item.term').forEach(t=>t.classList.remove('selected'));
+  selectedTerm=null;
+  trackProgress();
+}
+
+let totalCorrect=0, totalChecked=0;
+function updateStats(c,t){
+  totalCorrect+=c; totalChecked+=t;
+  document.getElementById('stat-correct').textContent=totalCorrect;
+  document.getElementById('stat-answered').textContent=totalChecked;
+  const pct=totalChecked?Math.round(totalCorrect/totalChecked*100):0;
+  document.getElementById('stat-score').textContent=pct+'%';
+  document.getElementById('prog-fill').style.width=pct+'%';
+}
+function trackProgress(){
+  let filled=0,total=20;
+  document.querySelectorAll('textarea').forEach(t=>{if(t.value.trim()) filled++;});
+  Object.keys(fillAnswers).forEach(id=>{const el=document.getElementById(id);if(el&&el.value.trim()) filled++;});
+  document.getElementById('prog-fill').style.width=Math.min(100,Math.round(filled/total*100))+'%';
+  document.getElementById('stat-answered').textContent=filled;
+}
+function setStar(n){
+  starRating=n;
+  document.querySelectorAll('.star-btn').forEach((b,i)=>b.classList.toggle('lit',i<n));
+}
+function setTool(t){
+  drawTool=t;
+  document.getElementById('btn-draw').classList.toggle('active',t==='draw');
+  document.getElementById('btn-erase').classList.toggle('active',t==='erase');
+}
+function clearCanvas(){
+  const c=document.getElementById('drawCanvas');
+  const ctx=c.getContext('2d');
+  ctx.clearRect(0,0,c.width,c.height);
+}
+
+window.addEventListener('load',()=>{
+  const canvas=document.getElementById('drawCanvas');
+  const ctx=canvas.getContext('2d');
+  canvas.width=canvas.offsetWidth||820;
+  canvas.height=180;
+  ctx.strokeStyle='#1a6b3a';
+  ctx.lineWidth=2;
+  ctx.lineCap='round';
+  ctx.lineJoin='round';
+
+  function getPos(e){
+    const r=canvas.getBoundingClientRect();
+    const src=e.touches?e.touches[0]:e;
+    return{x:(src.clientX-r.left)*(canvas.width/r.width),y:(src.clientY-r.top)*(canvas.height/r.height)};
+  }
+  function start(e){
+    isDrawing=true;
+    const p=getPos(e);
+    lastX=p.x;lastY=p.y;
+    if(e.preventDefault) e.preventDefault();
+  }
+  function move(e){
+    if(!isDrawing) return;
+    const p=getPos(e);
+    if(drawTool==='erase'){
+      ctx.clearRect(p.x-12,p.y-12,24,24);
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(lastX,lastY);
+      ctx.lineTo(p.x,p.y);
+      ctx.stroke();
+    }
+    lastX=p.x;lastY=p.y;
+    if(e.preventDefault) e.preventDefault();
+  }
+  function stop(){isDrawing=false;}
+  canvas.addEventListener('mousedown',start);
+  canvas.addEventListener('mousemove',move);
+  canvas.addEventListener('mouseup',stop);
+  canvas.addEventListener('mouseleave',stop);
+  canvas.addEventListener('touchstart',start,{passive:false});
+  canvas.addEventListener('touchmove',move,{passive:false});
+  canvas.addEventListener('touchend',stop);
+});
+</script>
